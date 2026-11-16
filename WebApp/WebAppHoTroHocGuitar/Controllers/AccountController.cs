@@ -1,0 +1,57 @@
+﻿namespace WebAppHoTroHocGuitar.Controllers;
+using Microsoft.AspNetCore.Mvc;
+using WebAppHoTroHocGuitar.Data;
+using WebAppHoTroHocGuitar.Models;
+
+public class AccountController : Controller
+{
+    private readonly AppDbContext _context;
+    public AccountController(AppDbContext context)
+    {
+        _context = context;
+    }
+
+    [HttpGet]
+    public IActionResult Login(string returnUrl = null)
+    {
+        ViewData["ReturnUrl"] = returnUrl;
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Login(string Username, string MatKhau, string returnUrl = null)
+    {
+        var Id = _context.NguoiDung_DangNhap(Username, MatKhau);
+        if (Id == 0)
+        {
+            ModelState.AddModelError(string.Empty, "Sai tên đăng nhập hoặc mật khẩu.");
+            ViewData["ReturnUrl"] = returnUrl;
+            return View();
+        }
+
+        // đọc thông tin chi tiết nhân viên và Lưu vào session
+        var nd = _context.NguoiDung_CT(Id);
+        HttpContext.Session.SetString("Username", nd.Username);
+        HttpContext.Session.SetString("DisplayName", nd.Username);
+
+        // Redirect về returnUrl nếu an toàn
+        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            return Redirect(returnUrl);
+
+        return RedirectToAction("Index", "NguoiDungs");
+    }
+
+    public IActionResult Logout()
+    {
+        HttpContext.Session.Remove("Username");
+        HttpContext.Session.Remove("DisplayName");
+        HttpContext.Session.Clear();
+        return RedirectToAction("Login");
+    }
+
+    public IActionResult AccessDenied()
+    {
+        return View();
+    }
+}

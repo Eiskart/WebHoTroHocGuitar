@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WebAppHoTroHocGuitar.Models
 {
@@ -9,6 +10,8 @@ namespace WebAppHoTroHocGuitar.Models
 
         [StringLength(50)]
         public string Username { get; set; }
+
+        [NotMapped]
         public byte[] MatKhau { get; set; }
         public DateTime NgayTao { get; set; }
     }

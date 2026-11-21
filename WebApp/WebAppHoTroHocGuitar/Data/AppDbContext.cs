@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.ClientModel.Primitives;
+using System.Security.Cryptography;
 using WebAppHoTroHocGuitar.Models;
 
 namespace WebAppHoTroHocGuitar.Data
@@ -33,6 +34,53 @@ namespace WebAppHoTroHocGuitar.Data
             }
             Database.CloseConnection();
             return Id;
+        }
+        public int NguoiDung_Them(string username, string matKhau)
+        {
+            var conn = Database.GetDbConnection();
+            var wasOpen = conn.State == System.Data.ConnectionState.Open;
+            
+
+            try
+            {
+                if (!wasOpen)
+                {
+                    Database.OpenConnection();
+                }
+
+                using var cmd = conn.CreateCommand();
+                cmd.CommandText = "NguoiDung_Them";
+                cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+                var pUsername = cmd.CreateParameter();
+                pUsername.ParameterName = "@Username";
+                pUsername.Value = username;
+                cmd.Parameters.Add(pUsername);
+
+                var pMatKhau = cmd.CreateParameter();
+                pMatKhau.ParameterName = "@MatKhau";
+                pMatKhau.Value = matKhau;
+                cmd.Parameters.Add(pMatKhau);
+
+                var pNgayTao = cmd.CreateParameter();
+                pNgayTao.ParameterName = "@NgayTao";
+                pNgayTao.Value = DateTime.Now;
+                cmd.Parameters.Add(pNgayTao);
+
+                return cmd.ExecuteNonQuery();
+            }
+            finally
+            {
+                if (!wasOpen && conn.State == System.Data.ConnectionState.Open)
+                {
+                    Database.CloseConnection();
+                }
+            }
+        }
+
+        public List<Note> Note_DS()
+        {
+            return Notes.FromSqlRaw("EXEC Note_DS").ToList();
         }
     }
 }

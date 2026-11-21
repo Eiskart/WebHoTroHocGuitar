@@ -39,7 +39,7 @@ public class AccountController : Controller
         if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             return Redirect(returnUrl);
 
-        return RedirectToAction("Index", "NguoiDungs");
+        return RedirectToAction("Index", "Home");
     }
 
     public IActionResult Logout()
@@ -53,5 +53,25 @@ public class AccountController : Controller
     public IActionResult AccessDenied()
     {
         return View();
+    }
+
+    [HttpGet]
+    public IActionResult Register()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Register(string Username, string MatKhau)
+    {
+        if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(MatKhau))
+        {
+            ModelState.AddModelError(string.Empty, "Please enter both username and password.");
+            return View();
+        }
+
+        _context.NguoiDung_Them(Username.Trim(), MatKhau);
+        return RedirectToAction("Login");
     }
 }

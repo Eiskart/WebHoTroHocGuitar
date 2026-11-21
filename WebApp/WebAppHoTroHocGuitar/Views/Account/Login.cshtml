@@ -1,0 +1,57 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - WebAppHoTroHocGuitar</title>
+    <link rel="stylesheet" href="~/css/session.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <div class="right-alter">
+            <h2>Welcome Back!</h2>
+            <p>Don't have an account</p>
+            <!-- type="button" so it doesn't accidentally submit the login form -->
+            <button type="button" id="login_regis" onclick="location.href='@Url.Action("Register", "Account")'">Registration</button>
+        </div>
+
+        <div class="left">
+            <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" class="registration">
+                @Html.AntiForgeryToken()
+
+                <h2>Login</h2>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="text-danger">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@error.ErrorMessage</p>
+                        }
+                    </div>
+                }
+
+                <div class="btn-input">
+                    <input type="text" name="Username" class="input-alter" placeholder="Username" required>
+                </div>
+
+                <div class="btn-input">
+                    <input type="password" name="MatKhau" class="input-alter" placeholder="Password" required>
+                </div>
+
+              
+
+                <button type="submit" class="btn-registration">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "Register";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - WebAppHoTroHocGuitar</title>
+    <link rel="stylesheet" href="~/css/session.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <form asp-controller="Account" asp-action="Register" method="post" class="registration">
+                @Html.AntiForgeryToken()
+
+                <h2>Registration</h2>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="text-danger">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@error.ErrorMessage</p>
+                        }
+                    </div>
+                }
+
+                <div class="btn-input">
+                    <input type="text" name="Username" id="Username" placeholder="Username" required>
+                    <i class="fa fa-user"></i>
+                </div>
+                
+                <div class="btn-input">
+                    <input type="password" name="MatKhau" id="MatKhau" placeholder="Password" required>
+                    <i class="fa fa-lock"></i>
+                </div>
+
+                <button type="submit" class="btn-registration">
+                    Registration
+                </button>
+                
+            </form>
+        </div>
+
+        <!-- chia trai phai-->
+
+        <div class="right">
+            <h2>Welcome Back!</h2>
+            <p>Already have an account?</p>
+            <button type="button" onclick="location.href='@Url.Action("Login", "Account")'">Login</button>
+        </div>
+    </div>
+</body>
+</html>

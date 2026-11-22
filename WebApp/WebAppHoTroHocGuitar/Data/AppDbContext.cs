@@ -82,5 +82,50 @@ namespace WebAppHoTroHocGuitar.Data
         {
             return Notes.FromSqlRaw("EXEC Note_DS").ToList();
         }
+        public Note? Note_CT(int NoteId)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@NoteId", NoteId)
+            };
+            return Notes.FromSqlRaw("EXEC Note_CT @NoteId", p).ToList().FirstOrDefault();
+        }
+        public int Note_Them(Note note)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Note_Them";
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@UserId", note.UserId));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TieuDe", note.TieuDe));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NoiDung", note.NoiDung));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int Note_Sua(Note note)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Note_Sua";
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NoteId", note.NoteId));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TieuDe", note.TieuDe));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NoiDung", note.NoiDung));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int Note_Xoa(int NoteId)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Note_Xoa";
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NoteId", NoteId));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
     }
 }

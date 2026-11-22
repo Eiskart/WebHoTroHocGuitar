@@ -13,7 +13,7 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.UserId)
+                @Html.DisplayNameFor(model => model.NoteId)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.TieuDe)
@@ -21,9 +21,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.NoiDung)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NguoiDung)
-            </th>
+            
             <th></th>
         </tr>
     </thead>
@@ -31,7 +29,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(model => item.UserId)
+                @Html.DisplayFor(model => item.NoteId)
             </td>
             <td>
                 @Html.DisplayFor(model => item.TieuDe)
@@ -39,13 +37,11 @@
             <td>
                 @Html.DisplayFor(model => item.NoiDung)
             </td>
+           
             <td>
-                @Html.DisplayFor(model => item.NguoiDung)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.NoteId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.NoteId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.NoteId">Delete</a>
+                @Html.ActionLink("Edit", "Edit", new { id = item.NoteId }) |
+                @Html.ActionLink("Details", "Details", new { id = item.NoteId }) |
+					@Html.ActionLink("Delete", "Delete", new { id = item.NoteId })
             </td>
         </tr>
 }

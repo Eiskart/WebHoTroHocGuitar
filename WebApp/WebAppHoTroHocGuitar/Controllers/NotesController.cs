@@ -20,19 +20,23 @@ public class NotesController : Controller
     // GET: NOTES
     public async Task<IActionResult> Index()    
     {
-        return View(_context.Note_DS());
+        int? userId = HttpContext.Session.GetInt32("UserId");
+        if (userId == null)
+        {
+            return RedirectToAction("Login", "Account");
+        }
+
+        var userNotes = _context.Note_DS()
+            .Where(n => n.UserId == userId.Value)
+            .ToList();
+
+        return View(userNotes);
     }
 
     // GET: NOTES/Details/5
-    public async Task<IActionResult> Details(int? noteid)
+    public async Task<IActionResult> Details(int id)
     {
-        if (noteid == null)
-        {
-            return NotFound();
-        }
-
-        var note = await _context.Notes
-            .FirstOrDefaultAsync(m => m.NoteId == noteid);
+        var note = _context.Note_CT(id);
         if (note == null)
         {
             return NotFound();
@@ -52,26 +56,23 @@ public class NotesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("NoteId,UserId,TieuDe,NoiDung,NguoiDung")] Note note)
+    public async Task<IActionResult> Create([Bind("NoteId,TieuDe,NoiDung")] Note note)
     {
-        if (ModelState.IsValid)
+        int? userId = HttpContext.Session.GetInt32("UserId");
+        if (userId == null)
         {
-            _context.Add(note);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Login", "Account");
         }
-        return View(note);
+
+        note.UserId = userId.Value;
+        _context.Note_Them(note);
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: NOTES/Edit/5
-    public async Task<IActionResult> Edit(int? noteid)
+    public async Task<IActionResult> Edit(int id)
     {
-        if (noteid == null)
-        {
-            return NotFound();
-        }
-
-        var note = await _context.Notes.FindAsync(noteid);
+        var note = _context.Note_CT(id);
         if (note == null)
         {
             return NotFound();
@@ -84,66 +85,33 @@ public class NotesController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? noteid, [Bind("NoteId,UserId,TieuDe,NoiDung,NguoiDung")] Note note)
+    public async Task<IActionResult> Edit(int id, [Bind("NoteId,UserId,TieuDe,NoiDung,NguoiDung")] Note note)
     {
-        if (noteid != note.NoteId)
+        if (note.NoteId == 0)
         {
-            return NotFound();
+            note.NoteId = id;
         }
-
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                _context.Update(note);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!NoteExists(note.NoteId))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        return View(note);
+        _context.Note_Sua(note);
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: NOTES/Delete/5
-    public async Task<IActionResult> Delete(int? noteid)
+    public async Task<IActionResult> Delete(int id)
     {
-        if (noteid == null)
-        {
-            return NotFound();
-        }
-
-        var note = await _context.Notes
-            .FirstOrDefaultAsync(m => m.NoteId == noteid);
+        var note = _context.Note_CT(id);
         if (note == null)
         {
             return NotFound();
         }
-
         return View(note);
     }
 
     // POST: NOTES/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? noteid)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var note = await _context.Notes.FindAsync(noteid);
-        if (note != null)
-        {
-            _context.Notes.Remove(note);
-        }
-
-        await _context.SaveChangesAsync();
+        _context.Note_Xoa(id);
         return RedirectToAction(nameof(Index));
     }
 

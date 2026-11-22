@@ -1,5 +1,6 @@
 ﻿namespace WebAppHoTroHocGuitar.Controllers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using WebAppHoTroHocGuitar.Data;
 using WebAppHoTroHocGuitar.Models;
 
@@ -32,6 +33,7 @@ public class AccountController : Controller
 
         // đọc thông tin chi tiết nhân viên và Lưu vào session
         var nd = _context.NguoiDung_CT(Id);
+        HttpContext.Session.SetInt32("UserId", Id);
         HttpContext.Session.SetString("Username", nd.Username);
         HttpContext.Session.SetString("DisplayName", nd.Username);
 
@@ -71,7 +73,20 @@ public class AccountController : Controller
             return View();
         }
 
-        _context.NguoiDung_Them(Username.Trim(), MatKhau);
+        var cleanUsername = Username.Trim();
+
+        bool exists = _context.NguoiDungs
+        .FromSqlRaw("SELECT * FROM NguoiDung")
+        .AsEnumerable()
+        .Any(u => string.Equals(u.Username, cleanUsername, StringComparison.OrdinalIgnoreCase));
+
+        if (exists)
+        {
+            ModelState.AddModelError(string.Empty, "Tên đăng nhập đã tồn tại.");
+            return View();
+        }
+
+        _context.NguoiDung_Them(cleanUsername, MatKhau);
         return RedirectToAction("Login");
     }
 }

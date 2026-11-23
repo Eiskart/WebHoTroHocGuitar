@@ -49,7 +49,7 @@ public class AccountController : Controller
         HttpContext.Session.Remove("Username");
         HttpContext.Session.Remove("DisplayName");
         HttpContext.Session.Clear();
-        return RedirectToAction("Login");
+        return RedirectToAction("Index", "Home");
     }
 
     public IActionResult AccessDenied()
@@ -88,5 +88,21 @@ public class AccountController : Controller
 
         _context.NguoiDung_Them(cleanUsername, MatKhau);
         return RedirectToAction("Login");
+    }
+    public IActionResult Details()
+    {
+        int? userId = HttpContext.Session.GetInt32("UserId");
+        if (userId == null)
+        {
+            return RedirectToAction("Login");
+        }
+
+        var user = _context.NguoiDung_CT(userId.Value);
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        return View(user);
     }
 }

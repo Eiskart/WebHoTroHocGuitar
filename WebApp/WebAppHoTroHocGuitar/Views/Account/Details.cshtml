@@ -1,0 +1,30 @@
+﻿@model WebAppHoTroHocGuitar.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Account Details";
+}
+
+<h1>Account Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">UserId</dt>
+        <dd class="col-sm-10">@Model.Id</dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">Username</dt>
+        <dd class="col-sm-10">@Model.Username</dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">CreateDate</dt>
+        <dd class="col-sm-10">@Model.NgayTao</dd>
+    </dl>
+</div>
+
+<div class="mt-3">
+    <form asp-action="Logout" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-secondary">Log out</button>
+    </form>
+</div>

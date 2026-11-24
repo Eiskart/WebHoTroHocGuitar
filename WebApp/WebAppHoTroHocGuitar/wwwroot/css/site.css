@@ -29,3 +29,34 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+.fret-circle {
+    fill: #ffffff;
+    fill-opacity: 0;
+    stroke: #ffffff;
+    stroke-opacity: 0;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: fill-opacity 0.12s ease, stroke-opacity 0.12s ease;
+}
+
+.fret-label {
+    fill: #1f140f;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: system-ui, -apple-system, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.12s ease;
+}
+
+.fret-node:hover .fret-circle {
+    fill-opacity: 0.92;
+    stroke-opacity: 1;
+}
+
+.fret-node:hover .fret-label {
+    opacity: 1;
+}

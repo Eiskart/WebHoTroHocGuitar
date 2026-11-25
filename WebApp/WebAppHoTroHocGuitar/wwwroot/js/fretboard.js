@@ -36,31 +36,56 @@
     const freq = 440 * Math.pow(2, (midiNote - 69) / 12);
     const now = ctx.currentTime;
 
-    // Slightly higher peak gain for lower notes (below MIDI 52 / E3)
-    const lowBoost = midiNote < 52 ? Math.min(1.6, 1 + (52 - midiNote) * 0.03) : 1;
-    const peakGain = Math.min(0.45, 0.25 * lowBoost);
+    // Normalize pitch position from 0.0 (MIDI 40 / E2) to 1.0 (MIDI 82 / A#5)
+    const t = Math.min(1, Math.max(0, (midiNote - 40) / 42));
 
-    const osc = ctx.createOscillator();
+    // Perceived loudness curve: strong on low notes (0.55), tamed on high notes (0.14)
+    const peakGain = 0.55 * Math.pow(1 - t, 1.4) + 0.14;
+
+    const oscMain = ctx.createOscillator();
+    const oscOvertone = ctx.createOscillator();
+    const overtoneGain = ctx.createGain();
+    const lowShelf = ctx.createBiquadFilter();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, now);
+    // Main string fundamental
+    oscMain.type = "triangle";
+    oscMain.frequency.setValueAtTime(freq, now);
 
+    // Subtle 2nd harmonic (octave above) — strong on bass strings, fades out on high notes
+    oscOvertone.type = "triangle";
+    oscOvertone.frequency.setValueAtTime(freq * 2, now);
+    overtoneGain.gain.setValueAtTime(0.32 * (1 - t), now);
+
+    // Warm body boost for lower notes
+    lowShelf.type = "lowshelf";
+    lowShelf.frequency.setValueAtTime(220, now);
+    lowShelf.gain.setValueAtTime(6 * (1 - t), now);
+
+    // Pluck brightness envelope
     filter.type = "lowpass";
     filter.frequency.setValueAtTime(Math.min(freq * 6, 4200), now);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.2, 260), now + 1.0);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.2, 280), now + 1.0);
 
+    // Volume envelope
     gain.gain.setValueAtTime(0.001, now);
     gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
 
-    osc.connect(filter);
+    // Signal routing
+    oscMain.connect(lowShelf);
+    oscOvertone.connect(overtoneGain);
+    overtoneGain.connect(lowShelf);
+
+    lowShelf.connect(filter);
     filter.connect(gain);
     gain.connect(ctx.destination);
 
-    osc.start(now);
-    osc.stop(now + 1.5);
+    oscMain.start(now);
+    oscOvertone.start(now);
+    oscMain.stop(now + 1.5);
+    oscOvertone.stop(now + 1.5);
 }
 
     for (let s = 0; s < stringYs.length; s++) {

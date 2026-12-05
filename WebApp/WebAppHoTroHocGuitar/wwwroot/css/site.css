@@ -60,3 +60,117 @@ body {
 .fret-node:hover .fret-label {
     opacity: 1;
 }
+
+/* CSS của các Selector */
+
+.fretboard-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    width: fit-content;
+    max-width: 100%;
+    margin: -90px 0 80px auto;
+    padding: 12px 18px;
+    background-color: #ffffff;
+    border: 1px solid #e9d5ff;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(107, 33, 168, 0.08);
+    box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+    .fretboard-controls {
+        width: 100%;
+        margin: 12px 0 24px 0;
+    }
+
+    .control-group {
+        flex: 1 1 100%;
+    }
+
+    .fb-select {
+        width: 100%;
+    }
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .control-group.is-hidden {
+        display: none;
+    }
+
+.fb-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6b21a8;
+}
+
+.fb-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 9px 36px 9px 14px;
+    border: 1.5px solid #c084fc;
+    border-radius: 999px;
+    background-color: #faf5ff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237e22ce' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: #3b0764;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 180px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .fb-select:hover {
+        background-color: #f3e8ff;
+        border-color: #9333ea;
+    }
+
+    .fb-select:focus {
+        outline: none;
+        background-color: #ffffff;
+        border-color: #7e22ce;
+        box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.2);
+    }
+.fret-node.is-scale .fret-circle {
+    fill: #52525b;
+    fill-opacity: 1;
+    stroke: #e4e4e7;
+    stroke-opacity: 1;
+    stroke-width: 1.5;
+}
+
+.fret-node.is-scale .fret-label {
+    fill: #ffffff;
+    opacity: 1;
+}
+
+.fret-node.is-root .fret-circle {
+    fill: #dc2626;
+    fill-opacity: 1;
+    stroke: #fecaca;
+    stroke-opacity: 1;
+    stroke-width: 2;
+}
+
+.fret-node.is-root .fret-label {
+    fill: #ffffff;
+    opacity: 1;
+}
+.fret-node.is-scale:hover .fret-circle,
+.fret-node.is-root:hover .fret-circle {
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    filter: brightness(1.18);
+}

@@ -5,6 +5,37 @@
 <div class="d-flex flex-column justify-content-center overflow-x-auto" style="min-height: calc(100vh - 140px);">
     <div id="fretboard-controls" class="mb-3"></div>
 
+    <div class="fretboard-controls">
+        <div class="control-group">
+            <label for="root-select" class="fb-label">Root Note</label>
+            <select id="root-select" class="fb-select">
+                <option value="">None (Hover only)</option>
+                <option value="C">C</option>
+                <option value="C#">C#</option>
+                <option value="D">D</option>
+                <option value="D#">D#</option>
+                <option value="E">E</option>
+                <option value="F">F</option>
+                <option value="F#">F#</option>
+                <option value="G">G</option>
+                <option value="G#">G#</option>
+                <option value="A">A</option>
+                <option value="A#">A#</option>
+                <option value="B">B</option>
+            </select>
+        </div>
+
+        <div id="scale-group" class="control-group is-hidden">
+            <label for="scale-select" class="fb-label">Scale</label>
+            <select id="scale-select" class="fb-select">
+                <option value="major">Major</option>
+                <option value="minor">Natural Minor</option>
+                <option value="pentatonicMajor">Major Pentatonic</option>
+                <option value="pentatonicMinor">Minor Pentatonic</option>
+            </select>
+        </div>
+    </div>
+
     <div class="text-center">
         <svg id="guitar-fretboard"
              width="100%"

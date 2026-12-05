@@ -127,4 +127,65 @@
             nodesGroup.appendChild(nodeGroup);
         }
     }
+
+    // JavaScript của các Selector để chọn các nốt nhạc trên cần đàn
+const scaleFormulas = {
+        major: [0, 2, 4, 5, 7, 9, 11],
+        minor: [0, 2, 3, 5, 7, 8, 10],
+        pentatonicMajor: [0, 2, 4, 7, 9],
+        pentatonicMinor: [0, 3, 5, 7, 10]
+    };
+
+    const rootSelect = document.getElementById("root-select");
+    const scaleGroup = document.getElementById("scale-group");
+    const scaleSelect = document.getElementById("scale-select");
+
+    function updateScaleHighlight() {
+        const allNodes = nodesGroup.querySelectorAll(".fret-node");
+        const selectedRoot = rootSelect ? rootSelect.value : "";
+        
+        const selectedScale = scaleSelect ? scaleSelect.value : "major";
+
+        allNodes.forEach(node => {
+            node.classList.remove("is-root", "is-scale");
+        });
+
+        if (!selectedRoot) return;
+
+        const rootIndex = notes.indexOf(selectedRoot);
+        const intervals = scaleFormulas[selectedScale] || scaleFormulas.major;
+        const scaleNotes = new Set(
+            intervals.map(step => notes[(rootIndex + step) % 12])
+        );
+
+        allNodes.forEach(node => {
+            const note = node.dataset.note;
+            if (note === selectedRoot) {
+                node.classList.add("is-root");
+            } else if (scaleNotes.has(note)) {
+                node.classList.add("is-scale");
+            }
+        });
+    }
+
+    function syncScaleVisibility() {
+        if (!rootSelect || !scaleGroup || !scaleSelect) return;
+
+        if (rootSelect.value) {
+            scaleGroup.classList.remove("is-hidden");
+            scaleSelect.value = "major"; 
+        } else {
+            scaleGroup.classList.add("is-hidden");
+        }
+
+        updateScaleHighlight();
+    }
+
+    if (rootSelect) {
+        rootSelect.addEventListener("change", syncScaleVisibility);
+    }
+
+    if (scaleSelect) {
+        scaleSelect.addEventListener("change", updateScaleHighlight);
+    }
 })();

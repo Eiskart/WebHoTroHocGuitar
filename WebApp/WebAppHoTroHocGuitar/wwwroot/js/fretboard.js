@@ -188,4 +188,32 @@ const scaleFormulas = {
     if (scaleSelect) {
         scaleSelect.addEventListener("change", updateScaleHighlight);
     }
+    // Code đổi ngôn ngữ
+    function refreshFretboardLanguage(lang = window.appLang || "en") {
+        nodesGroup.querySelectorAll(".fret-node").forEach(node => {
+            const label = node.querySelector(".fret-label");
+            if (label && node.dataset.note && typeof window.formatNoteName === "function") {
+                label.textContent = window.formatNoteName(node.dataset.note, lang);
+            }
+        });
+
+        if (rootSelect) {
+            const dict = (typeof window.UI_TEXT !== "undefined" && (window.UI_TEXT[lang] || window.UI_TEXT.en)) || null;
+            Array.from(rootSelect.options).forEach(opt => {
+                if (!opt.value) {
+                    if (dict && dict["fb.noneHover"]) {
+                        opt.textContent = dict["fb.noneHover"];
+                    }
+                } else if (typeof window.formatNoteName === "function") {
+                    opt.textContent = window.formatNoteName(opt.value, lang);
+                }
+            });
+        }
+    }
+
+    refreshFretboardLanguage(window.appLang || "en");
+
+    window.addEventListener("languageChanged", (e) => {
+        refreshFretboardLanguage(e.detail?.lang || window.appLang);
+    });
 })();

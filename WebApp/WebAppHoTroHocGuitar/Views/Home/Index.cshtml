@@ -7,9 +7,9 @@
 
     <div class="fretboard-controls">
         <div class="control-group">
-            <label for="root-select" class="fb-label">Root Note</label>
+            <label for="root-select" class="fb-label" data-i18n="fb.rootNote">Root Note</label>
             <select id="root-select" class="fb-select">
-                <option value="">None (Hover only)</option>
+                <option value="" data-i18n="fb.noneHover">None (Hover only)</option>
                 <option value="C">C</option>
                 <option value="C#">C#</option>
                 <option value="D">D</option>
@@ -26,12 +26,12 @@
         </div>
 
         <div id="scale-group" class="control-group is-hidden">
-            <label for="scale-select" class="fb-label">Scale</label>
+            <label for="scale-select" class="fb-label" data-i18n="fb.scale">Scale</label>
             <select id="scale-select" class="fb-select">
-                <option value="major">Major</option>
-                <option value="minor">Natural Minor</option>
-                <option value="pentatonicMajor">Major Pentatonic</option>
-                <option value="pentatonicMinor">Minor Pentatonic</option>
+                <option value="major" data-i18n="fb.major">Major</option>
+                <option value="minor" data-i18n="fb.minor">Natural Minor</option>
+                <option value="pentatonicMajor" data-i18n="fb.pentatonicMajor">Major Pentatonic</option>
+                <option value="pentatonicMinor" data-i18n="fb.pentatonicMinor">Minor Pentatonic</option>
             </select>
         </div>
     </div>
@@ -101,7 +101,7 @@
             <g class="open-fret-indicator" transform="translate(87, 224)">
     <!-- mũi tên chỉ fret 0 -->
                 <polygon points="0,0 -6,9 6,9" fill="#18181b" />
-                <text x="0" y="23" text-anchor="middle" class="open-fret-label">
+                <text x="0" y="23" text-anchor="middle" class="open-fret-label" data-i18n="fb.openFret">
                         Fret 0 (OPEN)
                 </text>
             </g>

@@ -10,11 +10,11 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebAppHoTroHocGuitar.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light custom-navbar border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WebAppHoTroHocGuitar</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Guidetar</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -22,47 +22,145 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index" data-i18n="nav.home">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Notes" asp-action="Index">Note</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Notes" asp-action="Index" data-i18n="nav.note">Note</a>
                         </li>
                     </ul>
+
                     @{
                         var username = Context.Session.GetString("Username");
                     }
-                    <ul class="navbar-nav">
-                        @if (string.IsNullOrEmpty(username))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Account</a>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Details">Account: @username</a>
-                            </li>
-                        }
-                    </ul>
+                    <div class="d-flex align-items-center gap-2 mt-2 mt-sm-0">
+                        <ul class="navbar-nav">
+                            @if (string.IsNullOrEmpty(username))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login" data-i18n="nav.account">Account</a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Details">
+                                        <span data-i18n="nav.account">Account</span>: @username
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+
+                        <div class="lang-toggle" role="group" aria-label="Language switch">
+                            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                            <button type="button" class="lang-btn" data-lang="vi">VI</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
+    <div class="container flex-grow-1">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - WebAppHoTroHocGuitar - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="custom-footer border-top mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <div>
+                <span class="fw-semibold text-purple">Guidetar</span>
+                <span class="mx-1">·</span>
+                <span data-i18n="footer.desc">Guitar Scale &amp; Improvisation Practice Tool</span>
+            </div>
+            <div class="small">
+                © 2026 · <span data-i18n="footer.credit">Software Engineering Project — Đại Học Nha Trang 2026 - 2027 / Võ Lê Hoàng Phúc</span>
+            </div>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+            const UI_TEXT = {
+                en: {
+                    "nav.home": "Home",
+                    "nav.note": "Note",
+                    "nav.account": "Account",
+                    "fb.rootNote": "ROOT NOTE",
+                    "fb.scale": "SCALE",
+                    "fb.noneHover": "None (Hover only)",
+                    "fb.major": "Major",
+                    "fb.minor": "Natural Minor",
+                    "fb.pentatonicMajor": "Major Pentatonic",
+                    "fb.pentatonicMinor": "Minor Pentatonic",
+                    "fb.openFret": "Fret 0 (OPEN)",
+					"footer.desc": "Guitar Scale & Improvisation Practice Tool",
+					"footer.credit": "Software Engineering Project — Đại Học Nha Trang 2026 - 2027 / Võ Lê Hoàng Phúc"
+                },
+                vi: {
+                    "nav.home": "Trang chủ",
+                    "nav.note": "Ghi chú",
+                    "nav.account": "Tài khoản",
+                    "fb.rootNote": "NỐT CHỦ",
+                    "fb.scale": "ÂM GIAI",
+                    "fb.noneHover": "Không (Chỉ khi di chuột)",
+                    "fb.major": "Thang Trưởng",
+                    "fb.minor": "Thang thứ",
+                    "fb.pentatonicMajor": "Thang ngũ cung trưởng",
+                    "fb.pentatonicMinor": "Thang ngũ cung thứ",
+                    "fb.openFret": "Phím 0 (Dây buông)",
+                    "footer.desc": "Website Trực Quan Hóa và Hỗ Trợ Học Đàn Guitar",
+                    "footer.credit": "Đồ Án Cơ Sở Ngành — Đại Học Nha Trang 2026 - 2027 / Võ Lê Hoàng Phúc"
+                }
+            };
+
+            const NOTE_TO_SOLFEGE = {
+                "C": "Do", "C#": "Do#",
+                "D": "Re", "D#": "Re#",
+                "E": "Mi",
+                "F": "Fa", "F#": "Fa#",
+                "G": "Sol", "G#": "Sol#",
+                "A": "La", "A#": "La#",
+                "B": "Si"
+            };
+
+            window.formatNoteName = function (engNote, lang = window.appLang) {
+                if (!engNote) return "";
+                return lang === "vi" ? (NOTE_TO_SOLFEGE[engNote] || engNote) : engNote;
+            };
+
+            function applyUiTranslations(lang) {
+                const dict = UI_TEXT[lang] || UI_TEXT.en;
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    const key = el.dataset.i18n;
+                    if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
+                });
+            }
+
+            window.appLang = localStorage.getItem("appLang") || "en";
+
+            function setAppLanguage(lang) {
+                window.appLang = lang;
+                localStorage.setItem("appLang", lang);
+
+                document.querySelectorAll(".lang-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.lang === lang);
+                });
+
+                applyUiTranslations(lang);
+                window.dispatchEvent(new CustomEvent("languageChanged", { detail: { lang } }));
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                setAppLanguage(window.appLang);
+
+                document.querySelectorAll(".lang-btn").forEach(btn => {
+                    btn.addEventListener("click", () => setAppLanguage(btn.dataset.lang));
+                });
+            });
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -18,7 +18,7 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  margin-bottom: 0;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -60,6 +60,41 @@ body {
 .fret-node:hover .fret-label {
     opacity: 1;
 }
+
+.custom-navbar {
+    background-color: #f8f5ff;
+    border-bottom: 1px solid #e9d5ff !important;
+}
+.custom-navbar .navbar-brand {
+    color: #4c1d95;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.custom-navbar .nav-link {
+    color: #5b21b6 !important;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 6px 10px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.custom-navbar .nav-link:hover {
+        background-color: #ede9fe;
+        color: #3b0764 !important;
+}
+.custom-footer {
+background-color: #f8f5ff;
+border-top-color: #e9d5ff !important;
+color: #6b7280;
+font-size: 0.875rem;
+padding: 14px 0;
+}
+
+.custom-footer .text-purple {
+    color: #4c1d95;
+}
+
 
 /* CSS của các Selector */
 
@@ -174,3 +209,30 @@ body {
     stroke-width: 2.5;
     filter: brightness(1.18);
 }
+/* UI ngôn ngữ */
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    background-color: #faf5ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 6px;
+    padding: 1px;
+}
+
+.lang-btn {
+    border: none;
+    background: transparent;
+    color: #6b21a8;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 2px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+    .lang-btn.active {
+        background-color: #7e22ce;
+        color: #ffffff;
+    }

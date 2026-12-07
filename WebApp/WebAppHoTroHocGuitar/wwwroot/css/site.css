@@ -65,11 +65,12 @@ body {
     background-color: #f8f5ff;
     border-bottom: 1px solid #e9d5ff !important;
 }
-.custom-navbar .navbar-brand {
-    color: #4c1d95;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-}
+    /* #66951d  #4c1d95 */
+    .custom-navbar .navbar-brand {
+        color: #4c1d95;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+    }
 
 .custom-navbar .nav-link {
     color: #5b21b6 !important;
@@ -92,6 +93,9 @@ padding: 14px 0;
 }
 
 .custom-footer .text-purple {
+    color: #4c1d95;
+}
+.custom-footer-brand {
     color: #4c1d95;
 }
 

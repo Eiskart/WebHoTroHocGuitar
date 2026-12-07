@@ -4,27 +4,38 @@
     ViewData["Title"] = "Account Details";
 }
 
-<h1>Account Details</h1>
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="warm-account-card p-4">
+            <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom warm-divider">
+                <div class="warm-avatar">
+                    @(string.IsNullOrEmpty(Model.Username) ? "?" : Model.Username.Substring(0, 1).ToUpper())
+                </div>
+                <div>
+                    <h4 class="mb-0 fw-bold warm-heading" data-i18n="acc.detailsTitle">Account Details</h4>
+                    <small class="warm-muted" data-i18n="acc.subtitle">Guidetar account profile</small>
+                </div>
+            </div>
 
-<div>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">UserId</dt>
-        <dd class="col-sm-10">@Model.Id</dd>
-    </dl>
-    <dl class="row">
-        <dt class="col-sm-2">Username</dt>
-        <dd class="col-sm-10">@Model.Username</dd>
-    </dl>
-    <dl class="row">
-        <dt class="col-sm-2">CreateDate</dt>
-        <dd class="col-sm-10">@Model.NgayTao</dd>
-    </dl>
-</div>
+            <div class="mb-4">
+                <div class="d-flex justify-content-between py-2 border-bottom warm-divider">
+                    <span class="warm-label" data-i18n="acc.userId">User ID</span>
+                    <span class="warm-value">#@Model.Id</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom warm-divider">
+                    <span class="warm-label" data-i18n="acc.username">Username</span>
+                    <span class="warm-value">@Model.Username</span>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                    <span class="warm-label" data-i18n="acc.createDate">Create Date</span>
+                    <span class="warm-value">@Model.NgayTao.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+            </div>
 
-<div class="mt-3">
-    <form asp-action="Logout" method="post">
-        @Html.AntiForgeryToken()
-        <button type="submit" class="btn btn-secondary">Log out</button>
-    </form>
+            <form asp-action="Logout" method="post" class="d-grid">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn warm-logout-btn" data-i18n="acc.logout">Log out</button>
+            </form>
+        </div>
+    </div>
 </div>

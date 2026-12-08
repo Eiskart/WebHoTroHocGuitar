@@ -9,23 +9,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - WebAppHoTroHocGuitar</title>
-    <link rel="stylesheet" href="~/css/session.css">
+    <link rel="stylesheet" href="~/css/session.css" asp-append-version="true">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    <div class="container">
+    <div class="auth-container">
+        <div class="wipe-curtain" id="wipeCurtain" aria-hidden="true"></div>
+
         <div class="right-alter">
             <h2>Welcome Back!</h2>
             <p>Don't have an account</p>
-            <!-- type="button" so it doesn't accidentally submit the login form -->
-            <button type="button" id="login_regis" onclick="location.href='@Url.Action("Register", "Account")'">Registration</button>
+            <button type="button" class="btn-switch" id="switchToRegister" data-target-url="@Url.Action("Register", "Account")">Registration</button>
         </div>
 
         <div class="left">
             <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" class="registration">
                 @Html.AntiForgeryToken()
 
-                <h2>Login</h2>
+                <h2 style="color: #66951d">Login</h2>
 
                 @if (!ViewData.ModelState.IsValid)
                 {
@@ -38,14 +39,14 @@
                 }
 
                 <div class="btn-input">
-                    <input type="text" name="Username" class="input-alter" placeholder="Username" required>
+                    <input type="text" name="Username" class="input-alter" placeholder="Username" autocomplete="username" required>
+                    <i class="fa fa-user"></i>
                 </div>
 
                 <div class="btn-input">
-                    <input type="password" name="MatKhau" class="input-alter" placeholder="Password" required>
+                    <input type="password" name="MatKhau" class="input-alter" placeholder="Password" autocomplete="current-password" required>
+                    <i class="fa fa-lock"></i>
                 </div>
-
-              
 
                 <button type="submit" class="btn-registration">
                     Login
@@ -53,5 +54,41 @@
             </form>
         </div>
     </div>
+
+    <script>
+            (function () {
+                const curtain = document.getElementById("wipeCurtain");
+                const switchBtn = document.getElementById("switchToRegister");
+
+				// nếu đến từ đăng ký, chạy animation
+                if (curtain && sessionStorage.getItem("authWipeDir") === "toLogin") {
+                    sessionStorage.removeItem("authWipeDir");
+                    curtain.classList.add("start-cover");
+
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            curtain.classList.add("is-animating", "exit-left");
+                        });
+                    });
+                }
+
+				// khi ấn , chạy animation và chuyển hướng sang trang đăng ký
+                if (switchBtn && curtain) {
+                    switchBtn.addEventListener("click", function () {
+                        const targetUrl = switchBtn.getAttribute("data-target-url");
+                        sessionStorage.setItem("authWipeDir", "toRegister");
+                        curtain.classList.remove("exit-right", "exit-left", "start-cover");
+
+                        requestAnimationFrame(() => {
+                            curtain.classList.add("is-animating", "to-center");
+                        });
+
+                        setTimeout(() => {
+                            window.location.href = targetUrl;
+                        }, 430);
+                    });
+                }
+            })();
+    </script>
 </body>
 </html>

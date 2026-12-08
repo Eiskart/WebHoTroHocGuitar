@@ -8,16 +8,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - WebAppHoTroHocGuitar</title>
-    <link rel="stylesheet" href="~/css/session.css">
+    <link rel="stylesheet" href="~/css/session.css" asp-append-version="true">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    <div class="container">
+    <div class="auth-container auth-container--register">
+        <div class="wipe-curtain start-right" id="wipeCurtain" aria-hidden="true"></div>
+
         <div class="left">
             <form asp-controller="Account" asp-action="Register" method="post" class="registration">
                 @Html.AntiForgeryToken()
 
-                <h2>Registration</h2>
+                <h2 style="color: #66951d">Registration</h2>
 
                 @if (!ViewData.ModelState.IsValid)
                 {
@@ -30,29 +32,64 @@
                 }
 
                 <div class="btn-input">
-                    <input type="text" name="Username" id="Username" placeholder="Username" required>
+                    <input type="text" name="Username" id="Username" class="input-alter" placeholder="Username" autocomplete="username" required>
                     <i class="fa fa-user"></i>
                 </div>
-                
+
                 <div class="btn-input">
-                    <input type="password" name="MatKhau" id="MatKhau" placeholder="Password" required>
+                    <input type="password" name="MatKhau" id="MatKhau" class="input-alter" placeholder="Password" autocomplete="new-password" required>
                     <i class="fa fa-lock"></i>
                 </div>
 
                 <button type="submit" class="btn-registration">
                     Registration
                 </button>
-                
             </form>
         </div>
-
-        <!-- chia trai phai-->
 
         <div class="right">
             <h2>Welcome Back!</h2>
             <p>Already have an account?</p>
-            <button type="button" onclick="location.href='@Url.Action("Login", "Account")'">Login</button>
+            <button type="button" class="btn-switch" id="switchToLogin" data-target-url="@Url.Action("Login", "Account")">Login</button>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const curtain = document.getElementById("wipeCurtain");
+            const switchBtn = document.getElementById("switchToLogin");
+
+            // nếu đến từ đăng nhập, chạy animation  
+            if (curtain && sessionStorage.getItem("authWipeDir") === "toRegister") {
+                sessionStorage.removeItem("authWipeDir");
+                curtain.classList.remove("start-right");
+                curtain.classList.add("start-cover");
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        curtain.classList.add("is-animating", "exit-right");
+                    });
+                });
+            }
+
+            // khi ấn, chạy animation và chuyển hướng sang trang đăng nhập
+            if (switchBtn && curtain) {
+                switchBtn.addEventListener("click", function () {
+                    const targetUrl = switchBtn.getAttribute("data-target-url");
+                    sessionStorage.setItem("authWipeDir", "toLogin");
+                    curtain.classList.remove("exit-right", "exit-left", "start-cover");
+                    curtain.classList.add("start-right");
+
+                    requestAnimationFrame(() => {
+                        curtain.classList.add("is-animating", "to-center");
+                    });
+
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 430);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

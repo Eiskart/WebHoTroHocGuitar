@@ -4,37 +4,36 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Create</h1>
+<link rel="stylesheet" href="~/css/notes.css" asp-append-version="true" />
 
-<h4>Note</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
+<div class="notes-shell">
+    <div class="notes-header">
+        <div>
+            <h1 class="notes-title" data-i18n="note_create_title">Create Note</h1>
+            <p class="notes-subtitle" data-i18n="note_create_subtitle">Write down a new practice note or idea.</p>
+        </div>
+    </div>
+
+    <div class="note-form-card">
+        <form asp-action="Create" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            
-
-            <div class="form-group">
-                <label asp-for="TieuDe" class="control-label"></label>
-                <input asp-for="TieuDe" class="form-control" />
+            <div class="note-form-group">
+                <label asp-for="TieuDe" class="note-form-label" data-i18n="note_field_title"></label>
+                <input asp-for="TieuDe" class="note-form-control" />
                 <span asp-validation-for="TieuDe" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="NoiDung" class="control-label"></label>
-                <input asp-for="NoiDung" class="form-control" />
+            <div class="note-form-group">
+                <label asp-for="NoiDung" class="note-form-label" data-i18n="note_field_content"></label>
+                <textarea asp-for="NoiDung" class="note-form-control note-form-textarea"></textarea>
                 <span asp-validation-for="NoiDung" class="text-danger"></span>
             </div>
 
-            
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+            <div class="note-form-actions">
+                <button type="submit" class="btn-save-note" data-i18n="action_create">Create</button>
+                <a asp-action="Index" class="note-action-link" data-i18n="action_back_to_list">Back to List</a>
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>

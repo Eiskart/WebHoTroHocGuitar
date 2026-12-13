@@ -1,49 +1,96 @@
 @model IEnumerable<WebAppHoTroHocGuitar.Models.Note>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Notes";
+    var notesList = Model?.ToList() ?? new List<WebAppHoTroHocGuitar.Models.Note>();
 }
 
-<h1>Index</h1>
+<link rel="stylesheet" href="~/css/notes.css" asp-append-version="true" />
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.NoteId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TieuDe)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NoiDung)
-            </th>
-            
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.NoteId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.TieuDe)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.NoiDung)
-            </td>
-           
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { id = item.NoteId }) |
-                @Html.ActionLink("Details", "Details", new { id = item.NoteId }) |
-					@Html.ActionLink("Delete", "Delete", new { id = item.NoteId })
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="notes-shell">
+    <div class="notes-header">
+        <div>
+            <h1 class="notes-title" data-i18n="notes_title">Notes</h1>
+            <p class="notes-subtitle" data-i18n="notes_subtitle">Keep practice ideas, scales, and reminders in one place.</p>
+        </div>
+        <a asp-action="Create" class="btn-create-note" data-i18n="notes_create_new">+ Create New</a>
+    </div>
+
+    @if (!notesList.Any())
+    {
+        <div class="notes-empty">
+            <p data-i18n="notes_empty">No notes yet. Click Create New to write your first note.</p>
+        </div>
+    }
+    else
+    {
+        <div class="notes-grid">
+            <aside class="notes-sidebar" aria-label="Notes list">
+                <div class="notes-sidebar-label">
+                    <span data-i18n="notes_list_label">Saved Notes</span> (@notesList.Count)
+                </div>
+
+                @for (var i = 0; i < notesList.Count; i++)
+                {
+                    var item = notesList[i];
+                    var activeClass = i == 0 ? "is-active" : "";
+                    <button type="button"
+                            class="note-item @activeClass"
+                            data-note-title="@item.TieuDe"
+                            data-note-body="@item.NoiDung"
+                            data-edit-url="@Url.Action("Edit", new { id = item.NoteId })"
+                            data-details-url="@Url.Action("Details", new { id = item.NoteId })"
+                            data-delete-url="@Url.Action("Delete", new { id = item.NoteId })">
+                        <div class="note-item-top">
+                            <span class="note-item-title">@item.TieuDe</span>
+                        </div>
+                        <div class="note-item-preview">@item.NoiDung</div>
+                    </button>
+                }
+            </aside>
+
+            @{
+                var first = notesList.First();
+            }
+            <section class="note-reader" id="noteReader" aria-live="polite">
+                <div>
+                    <h2 class="note-reader-title" id="readerTitle">@first.TieuDe</h2>
+                    <div class="note-reader-body" id="readerBody">@first.NoiDung</div>
+                </div>
+
+                <div class="note-reader-actions">
+                    <a id="readerEdit" href="@Url.Action("Edit", new { id = first.NoteId })" class="note-action-link" data-i18n="action_edit">Edit</a>
+                    <a id="readerDetails" href="@Url.Action("Details", new { id = first.NoteId })" class="note-action-link" data-i18n="action_details">Details</a>
+                    <a id="readerDelete" href="@Url.Action("Delete", new { id = first.NoteId })" class="note-action-link note-action-link--danger" data-i18n="action_delete">Delete</a>
+                </div>
+            </section>
+        </div>
+    }
+</div>
+
+<script>
+    (function () {
+        const items = document.querySelectorAll(".note-item");
+        if (!items.length) return;
+
+        const readerTitle = document.getElementById("readerTitle");
+        const readerBody = document.getElementById("readerBody");
+        const readerEdit = document.getElementById("readerEdit");
+        const readerDetails = document.getElementById("readerDetails");
+        const readerDelete = document.getElementById("readerDelete");
+
+        items.forEach((btn) => {
+            btn.addEventListener("click", function () {
+                items.forEach((el) => el.classList.remove("is-active"));
+                btn.classList.add("is-active");
+
+                readerTitle.textContent = btn.getAttribute("data-note-title") || "";
+                readerBody.textContent = btn.getAttribute("data-note-body") || "";
+
+                readerEdit.href = btn.getAttribute("data-edit-url");
+                readerDetails.href = btn.getAttribute("data-details-url");
+                readerDelete.href = btn.getAttribute("data-delete-url");
+            });
+        });
+    })();
+</script>

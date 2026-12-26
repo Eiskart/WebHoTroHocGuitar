@@ -1,18 +1,16 @@
 # GuideTar — Web Hỗ Trợ Học Guitar
-
-## 👨‍💻 Thông tin đồ án
-
-- **Học phần:** Đồ án cơ sở ngành
-- **Sinh viên thực hiện:** Võ Lê Hoàng Phúc
-- **Mã số sinh viên (MSSV):** 66132892
-- **Lớp:** 66.CNPM
-- **Giảng viên hướng dẫn:** Ths.GV Nguyễn Hải Triều
-- **Repository:** [WebHoTroHocGuitar](https://github.com/Eiskart/WebHoTroHocGuitar)
-
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Azure%20App%20Service-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://guidetar-d9dxcyfga7fbcdbj.eastasia-01.azurewebsites.net/)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![SQL Server](https://img.shields.io/badge/Database-Azure%20SQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://azure.microsoft.com/en-us/products/azure-sql/database/)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Eiskart/WebHoTroHocGuitar/actions)
+
+## Thông tin đồ án
+- **Học phần:** Đồ án cơ sở ngành
+- **Sinh viên thực hiện:** Võ Lê Hoàng Phúc
+- **Mã số sinh viên (MSSV):** 66132892
+- **Lớp:** 66.CNPM
+- **Giảng viên hướng dẫn:** Nguyễn Hải Triều
+- **Repository:** [WebHoTroHocGuitar](https://github.com/Eiskart/WebHoTroHocGuitar)
 
 **GuideTar** là ứng dụng web ASP.NET Core MVC được xây dựng cho **Đồ án cơ sở ngành**. Việc tìm các bản tab thang âm đầy đủ cho từng nốt nhạc thường khá khó và dễ gây rối mắt — GuideTar giải quyết vấn đề đó bằng một cần đàn guitar tương tác theo cách lên dây chuẩn, cho phép người học xem và bấm nghe nốt nhạc trực tiếp trên trình duyệt, kết hợp cùng tính năng ghi chú học tập cá nhân.
 

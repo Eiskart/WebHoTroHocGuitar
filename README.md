@@ -22,9 +22,6 @@
 
 ## 📸 Hình ảnh minh họa
 
-
-| Cần đàn tương tác | Ghi chú học tập |
-| :---: | :---: |
 | <img width="959" height="444" alt="Screenshot 2026-12-26 203946" src="https://github.com/user-attachments/assets/8f57e517-ac40-4350-895b-c3d4569c3345" /> |
 | <img width="946" height="440" alt="Screenshot 2026-12-26 204011" src="https://github.com/user-attachments/assets/a3bfe0d0-20c8-4c01-b676-e45f3556071b" /> |
 

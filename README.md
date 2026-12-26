@@ -1,4 +1,4 @@
-# GuideTar — Web Hỗ Trợ Học Guitar
+# Guidetar — Web Hỗ Trợ Học Guitar
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Azure%20App%20Service-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://guidetar-d9dxcyfga7fbcdbj.eastasia-01.azurewebsites.net/)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![SQL Server](https://img.shields.io/badge/Database-Azure%20SQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://azure.microsoft.com/en-us/products/azure-sql/database/)
@@ -7,12 +7,12 @@
 ## Thông tin đồ án
 - **Học phần:** Đồ án cơ sở ngành
 - **Sinh viên thực hiện:** Võ Lê Hoàng Phúc
-- **Mã số sinh viên (MSSV):** 66132892
+- **Mã số sinh viên:** 66132892
 - **Lớp:** 66.CNPM
 - **Giảng viên hướng dẫn:** Nguyễn Hải Triều
 - **Repository:** [WebHoTroHocGuitar](https://github.com/Eiskart/WebHoTroHocGuitar)
 
-**GuideTar** là ứng dụng web ASP.NET Core MVC được xây dựng cho **Đồ án cơ sở ngành**. Việc tìm các bản tab thang âm đầy đủ cho từng nốt nhạc thường khá khó và dễ gây rối mắt — GuideTar giải quyết vấn đề đó bằng một cần đàn guitar tương tác theo cách lên dây chuẩn, cho phép người học xem và bấm nghe nốt nhạc trực tiếp trên trình duyệt, kết hợp cùng tính năng ghi chú học tập cá nhân.
+**Guidetar** là ứng dụng web ASP.NET Core MVC được xây dựng cho **Đồ án cơ sở ngành**. Việc tìm các bản tab thang âm đầy đủ cho từng nốt nhạc thường khá khó và dễ gây rối mắt — GuideTar giải quyết vấn đề đó bằng một cần đàn guitar tương tác theo cách lên dây chuẩn, cho phép người học xem và bấm nghe nốt nhạc trực tiếp trên trình duyệt, kết hợp cùng tính năng ghi chú học tập cá nhân.
 
 > **Trang web trực tuyến:** [guidetar-d9dxcyfga7fbcdbj.eastasia-01.azurewebsites.net](https://guidetar-d9dxcyfga7fbcdbj.eastasia-01.azurewebsites.net/)
 
@@ -22,7 +22,7 @@
 
 - **Cần đàn Guitar tương tác:** Mô phỏng cần đàn guitar với **cách lên dây chuẩn (E–A–D–G–B–E)**. Mỗi nút trên cần đàn đều hiển thị tên nốt và phát ra âm thanh tương ứng khi bấm.
 - **Chuyển đổi ký hiệu nốt:** Khi chuyển sang tiếng Việt, tên nốt có thể đổi giữa ký hiệu chữ cái và ký hiệu xướng âm solfège.
-- **Ghi chú học tập:** Tab ghi chú riêng để lưu lại bài tập, hợp âm hoặc nhắc nhở trong quá trình luyện tập — hỗ trợ đầy đủ các thao tác **Danh sách (Index), Thêm (Create), Sửa (Edit) và Xóa (Delete)**.
+- **Ghi chú học tập:** Tab ghi chú riêng để lưu lại bài tập, hợp âm hoặc nhắc nhở trong quá trình luyện tập — hỗ trợ đầy đủ các thao tác **Danh sách, Thêm, Sửa và Xóa**.
 - **Tài khoản người dùng:** Đăng ký, đăng nhập và quản lý phiên làm việc tại tab **User** cùng nút đăng xuất.
 
 ---
